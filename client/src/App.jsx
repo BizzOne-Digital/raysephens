@@ -11,6 +11,7 @@ import Services from "./pages/Services";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import Booking from "./pages/Booking";
+import TaxIntake from "./pages/TaxIntake";
 
 // Admin Pages
 import AdminLogin from "./admin/pages/AdminLogin";
@@ -20,6 +21,7 @@ import AdminServices from "./admin/pages/AdminServices";
 import AdminContacts from "./admin/pages/AdminContacts";
 import AdminBookings from "./admin/pages/AdminBookings";
 import AdminSlots from "./admin/pages/AdminSlots";
+import AdminTaxIntake from "./admin/pages/AdminTaxIntake";
 
 function ProtectedRoute({ children }) {
   const { admin, loading } = useAuth();
@@ -43,6 +45,7 @@ function AppRoutes() {
       <Route path="/faq" element={<Layout><FAQ /></Layout>} />
       <Route path="/contact" element={<Layout><Contact /></Layout>} />
       <Route path="/booking" element={<Layout><Booking /></Layout>} />
+      <Route path="/tax-intake" element={<Layout><TaxIntake /></Layout>} />
 
       {/* Admin Routes */}
       <Route path="/admin/login" element={<AdminLogin />} />
@@ -61,6 +64,9 @@ function AppRoutes() {
       } />
       <Route path="/admin/slots" element={
         <ProtectedRoute><AdminLayout><AdminSlots /></AdminLayout></ProtectedRoute>
+      } />
+      <Route path="/admin/tax-intake" element={
+        <ProtectedRoute><AdminLayout><AdminTaxIntake /></AdminLayout></ProtectedRoute>
       } />
 
       {/* 404 */}

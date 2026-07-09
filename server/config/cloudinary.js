@@ -18,4 +18,19 @@ const storage = new CloudinaryStorage({
 });
 
 export const upload = multer({ storage });
+
+const docStorage = new CloudinaryStorage({
+  cloudinary,
+  params: {
+    folder: 'raystephens-tax/tax-documents',
+    resource_type: 'auto',
+    allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'pdf', 'doc', 'docx'],
+  },
+});
+
+export const uploadDocs = multer({
+  storage: docStorage,
+  limits: { fileSize: 15 * 1024 * 1024 },
+});
+
 export { cloudinary };

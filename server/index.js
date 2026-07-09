@@ -8,6 +8,7 @@ import contactRoutes from './routes/contact.js';
 import bookingRoutes from './routes/booking.js';
 import adminRoutes from './routes/admin.js';
 import slotRoutes from './routes/slots.js';
+import taxIntakeRoutes from './routes/taxIntake.js';
 
 dotenv.config();
 
@@ -43,6 +44,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/booking', bookingRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/slots', slotRoutes);
+app.use('/api/tax-intake', taxIntakeRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

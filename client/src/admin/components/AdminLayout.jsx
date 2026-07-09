@@ -8,6 +8,7 @@ const navItems = [
   { name: "Contact Inquiries", path: "/admin/contacts", icon: "mail" },
   { name: "Bookings", path: "/admin/bookings", icon: "calendar" },
   { name: "Available Seats", path: "/admin/slots", icon: "seat" },
+  { name: "Tax Intake Forms", path: "/admin/tax-intake", icon: "mail" },
 ];
 
 const NavIcon = ({ type }) => {

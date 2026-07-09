@@ -8,6 +8,7 @@ const navLinks = [
   { name: 'Services', path: '/services' },
   { name: 'FAQ', path: '/faq' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Submit Documents', path: '/tax-intake' },
   { name: 'Book Appointment', path: '/booking' },
 ];
 
