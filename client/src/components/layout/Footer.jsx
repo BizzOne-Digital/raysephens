@@ -48,11 +48,6 @@ export default function Footer() {
                 <WebIcon className="w-4 h-4 text-forest-600 flex-shrink-0" />
                 raystephens.ca
               </a>
-              <div className="text-sm text-gray-500 mt-2">
-                <div className="font-medium text-gray-700 mb-1">Hours</div>
-                Mon–Fri: 9am – 6pm EST<br />
-                Sat: 10am – 4pm EST
-              </div>
             </div>
           </div>
         </div>

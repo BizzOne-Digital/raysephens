@@ -78,7 +78,6 @@ export default function Booking() {
                 <a href="tel:4168249772" className="flex items-center gap-2 text-amber-800 font-semibold hover:text-amber-900 transition-colors">
                   <PhoneIcon className="w-4 h-4" /> (416) 824-9772
                 </a>
-                <div className="text-gray-500 text-xs mt-2">Mon–Fri 9am–6pm | Sat 10am–4pm EST</div>
               </div>
             </div>
 

@@ -87,16 +87,6 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="mt-8 bg-white rounded-xl p-5 border border-amber-200">
-                <div className="font-semibold text-amber-900 mb-3">Business Hours</div>
-                <div className="space-y-1 text-sm text-gray-600">
-                  <div className="flex justify-between"><span>Monday – Friday</span><span className="font-medium">9:00 AM – 6:00 PM</span></div>
-                  <div className="flex justify-between"><span>Saturday</span><span className="font-medium">10:00 AM – 4:00 PM</span></div>
-                  <div className="flex justify-between"><span>Sunday</span><span className="text-gray-400">Closed</span></div>
-                </div>
-                <div className="text-xs text-gray-400 mt-2">Eastern Standard Time (EST)</div>
-              </div>
-
               <div className="mt-6 bg-amber-900 rounded-xl p-5 text-white">
                 <div className="font-semibold mb-2">Social Media</div>
                 <div className="text-amber-300 text-sm">@raystephenstax</div>

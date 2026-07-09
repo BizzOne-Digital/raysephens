@@ -283,7 +283,7 @@ export default function Home() {
                   <ShieldIcon className="w-5 h-5 text-yellow-400" />
                   <span className="font-bold">Trusted Service</span>
                 </div>
-                <div className="text-amber-200 text-sm">500+ satisfied Canadian clients</div>
+                <div className="text-amber-200 text-sm">500+ satisfied clients</div>
               </div>
             </div>
           </div>
