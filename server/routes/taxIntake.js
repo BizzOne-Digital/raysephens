@@ -94,16 +94,18 @@ router.get('/:id/download/:docIndex', protect, async (req, res) => {
     const doc = intake.documents[req.params.docIndex];
     if (!doc) return res.status(404).json({ success: false, message: 'Document not found' });
 
-    const imageFormats = ['jpg', 'jpeg', 'png', 'webp'];
-    const resourceType = imageFormats.includes((doc.format || '').toLowerCase()) ? 'image' : 'raw';
+    const rawFormats = ['doc', 'docx'];
+    const resourceType = rawFormats.includes((doc.format || '').toLowerCase()) ? 'raw' : 'image';
 
     const downloadUrl = cloudinary.url(doc.publicId, {
       resource_type: resourceType,
+      type: 'upload',
       flags: 'attachment',
       secure: true,
     });
     res.redirect(downloadUrl);
   } catch (error) {
+    console.error('Tax intake download error:', error);
     res.status(500).json({ success: false, message: error.message });
   }
 });
