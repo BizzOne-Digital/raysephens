@@ -3,8 +3,8 @@ import api from "../utils/api";
 import { PhoneIcon, EmailIcon, WebIcon, MapPinIcon, CheckIcon } from "../components/ui/Icons";
 
 const services = [
-  "Income Tax Preparation", "Bookkeeping Services", "Payroll Services",
-  "HST Filing", "Charitable Tax Filing", "Corporate Filing",
+  "Personal Income Tax Preparation", "Accounting & Bookkeeping Services", "Payroll Services", "Payroll Remittance",
+  "HST/GST Tax Filing", "Charitable Tax Filing", "Corporate Income Tax Filing",
   "Citizenship Applications", "Sponsorship Applications", "PR Renewal", "Other"
 ];
 

@@ -27,10 +27,10 @@ export default function Navbar() {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg' : 'bg-white/95 backdrop-blur-md'}`}>
       {/* Top bar */}
-      <div className="bg-brown-700 text-brown-100 text-sm py-2 px-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <span>Remote Tax & Bookkeeping Services — Serving All of Canada</span>
-          <a href="tel:4168249772" className="flex items-center gap-1 hover:text-white transition-colors">
+      <div className="bg-brown-700 text-brown-100 text-xs sm:text-sm py-2 px-4">
+        <div className="max-w-7xl mx-auto flex justify-center sm:justify-between items-center">
+          <span className="hidden sm:inline truncate">Remote Tax & Bookkeeping Services — Serving All of Canada</span>
+          <a href="tel:4168249772" className="flex items-center gap-1 hover:text-white transition-colors whitespace-nowrap flex-shrink-0">
             <PhoneIcon className="w-3.5 h-3.5" />
             (416) 824-9772
           </a>
@@ -38,16 +38,10 @@ export default function Navbar() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20 sm:h-24">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-brown-700 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg font-serif">R</span>
-            </div>
-            <div>
-              <div className="font-bold text-brown-800 text-lg leading-tight font-serif">Ray Stephens</div>
-              <div className="text-forest-600 text-xs font-medium tracking-wide">TAX SERVICES</div>
-            </div>
+          <Link to="/" className="flex items-center flex-shrink-0">
+            <img src="/logo.png" alt="Ray Stephens Tax Services" className="h-14 sm:h-20 w-auto object-contain" />
           </Link>
 
           {/* Desktop nav */}

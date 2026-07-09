@@ -4,15 +4,16 @@ import api from "../utils/api";
 import { TaxIcon, BookkeepingIcon, PayrollIcon, HSTIcon, CharitableIcon, CorporateIcon, CitizenshipIcon, SponsorshipIcon, PRIcon, ArrowRightIcon, CalendarIcon } from "../components/ui/Icons";
 
 const defaultServices = [
-  { _id: "1", title: "Income Tax Preparation", shortDescription: "Accurate personal, self-employed, and employment income tax returns filed on time with full CRA compliance.", icon: "tax" },
-  { _id: "2", title: "Bookkeeping Services", shortDescription: "Complete financial records management — monthly or annual — for small businesses and sole proprietors.", icon: "book" },
-  { _id: "3", title: "Payroll Services", shortDescription: "Comprehensive payroll processing including deductions, remittances, T4 slips, and ROE filing.", icon: "payroll" },
-  { _id: "4", title: "HST Filing", shortDescription: "Accurate HST/GST registration, preparation, and CRA filing for businesses of all sizes.", icon: "hst" },
-  { _id: "5", title: "Charitable Tax Filing", shortDescription: "Specialized tax preparation for charitable donations and registered charities.", icon: "charitable" },
-  { _id: "6", title: "Corporate Filing", shortDescription: "Full corporate tax return preparation, T2 filing, and year-end financial statement services.", icon: "corporate" },
-  { _id: "7", title: "Citizenship Applications", shortDescription: "Document preparation and review support for Canadian citizenship applications.", icon: "citizenship" },
-  { _id: "8", title: "Sponsorship Applications", shortDescription: "Family and spousal sponsorship application assistance with document review and submission support.", icon: "sponsorship" },
-  { _id: "9", title: "PR Renewal", shortDescription: "Permanent Resident card renewal application preparation and documentation support.", icon: "pr" },
+  { _id: "1", title: "Personal Income Tax Preparation", shortDescription: "Accurate personal income tax returns filed on time with full CRA compliance.", icon: "tax" },
+  { _id: "2", title: "Accounting & Bookkeeping Services", shortDescription: "Complete accounting and bookkeeping management for small businesses and sole proprietors.", icon: "book" },
+  { _id: "3", title: "Payroll Services", shortDescription: "Comprehensive payroll processing including deductions, T4 slips, and ROE filing.", icon: "payroll" },
+  { _id: "4", title: "Payroll Remittance", shortDescription: "Timely payroll remittance filing and CRA source deduction submissions.", icon: "payroll" },
+  { _id: "5", title: "HST/GST Tax Filing", shortDescription: "Accurate HST/GST registration, preparation, and CRA filing for businesses of all sizes.", icon: "hst" },
+  { _id: "6", title: "Charitable Tax Filing", shortDescription: "Specialized tax preparation for charitable donations and registered charities.", icon: "charitable" },
+  { _id: "7", title: "Corporate Income Tax Filing", shortDescription: "Full corporate income tax return preparation, T2 filing, and year-end financial statement services.", icon: "corporate" },
+  { _id: "8", title: "Citizenship Applications", shortDescription: "Document preparation and review support for Canadian citizenship applications.", icon: "citizenship" },
+  { _id: "9", title: "Sponsorship Applications", shortDescription: "Family and spousal sponsorship application assistance with document review and submission support.", icon: "sponsorship" },
+  { _id: "10", title: "PR Renewal", shortDescription: "Permanent Resident card renewal application preparation and documentation support.", icon: "pr" },
 ];
 
 const iconMap = { tax: TaxIcon, book: BookkeepingIcon, payroll: PayrollIcon, hst: HSTIcon, charitable: CharitableIcon, corporate: CorporateIcon, citizenship: CitizenshipIcon, sponsorship: SponsorshipIcon, pr: PRIcon };

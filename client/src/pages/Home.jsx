@@ -33,12 +33,12 @@ const homeFaqs = [
 ];
 
 const defaultServices = [
-  { _id: '1', title: 'Income Tax Preparation', shortDescription: 'Accurate personal and self-employed tax returns filed on time.' },
-  { _id: '2', title: 'Bookkeeping Services', shortDescription: 'Complete financial records management for your business.' },
+  { _id: '1', title: 'Personal Income Tax Preparation', shortDescription: 'Accurate personal income tax returns filed on time with full CRA compliance.' },
+  { _id: '2', title: 'Accounting & Bookkeeping Services', shortDescription: 'Complete accounting and bookkeeping management for small businesses and sole proprietors.' },
   { _id: '3', title: 'Payroll Services', shortDescription: 'Streamlined payroll processing for businesses of all sizes.' },
-  { _id: '4', title: 'HST Filing', shortDescription: 'Accurate HST/GST preparation and CRA submission.' },
-  { _id: '5', title: 'Corporate Filing', shortDescription: 'Full corporate tax preparation and compliance services.' },
-  { _id: '6', title: 'Immigration Services', shortDescription: 'Citizenship, sponsorship and PR renewal assistance.' },
+  { _id: '4', title: 'Payroll Remittance', shortDescription: 'Timely payroll remittance filing and CRA source deduction submissions.' },
+  { _id: '5', title: 'HST/GST Tax Filing', shortDescription: 'Accurate HST/GST registration, preparation, and CRA filing.' },
+  { _id: '6', title: 'Corporate Income Tax Filing', shortDescription: 'Full corporate income tax return preparation and compliance services.' },
 ];
 
 export default function Home() {
