@@ -94,8 +94,11 @@ router.get('/:id/download/:docIndex', protect, async (req, res) => {
     const doc = intake.documents[req.params.docIndex];
     if (!doc) return res.status(404).json({ success: false, message: 'Document not found' });
 
+    const imageFormats = ['jpg', 'jpeg', 'png', 'webp'];
+    const resourceType = imageFormats.includes((doc.format || '').toLowerCase()) ? 'image' : 'raw';
+
     const downloadUrl = cloudinary.url(doc.publicId, {
-      resource_type: 'auto',
+      resource_type: resourceType,
       flags: 'attachment',
       secure: true,
     });
