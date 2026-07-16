@@ -49,43 +49,47 @@ router.post('/', async (req, res) => {
       console.error('Google Calendar event creation failed:', calendarError.message);
     }
 
-    const transporter = createTransporter();
-    await transporter.sendMail({
-      from: `"Ray Stephens Tax Website" <${process.env.EMAIL_USER}>`,
-      to: process.env.EMAIL_RECEIVER,
-      subject: `New Booking Request — ${name} (${service})`,
-      html: `
-        <div style="font-family:Arial,sans-serif;max-width:600px;">
-          <h2 style="color:#5C3D14;">New Booking Request</h2>
-          <table style="width:100%;border-collapse:collapse;">
-            <tr><td style="padding:8px;font-weight:bold;">Name:</td><td style="padding:8px;">${name}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Email:</td><td style="padding:8px;">${email}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Phone:</td><td style="padding:8px;">${phone}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Service:</td><td style="padding:8px;">${service}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Preferred Date:</td><td style="padding:8px;">${preferredDate || 'Flexible'}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Preferred Time:</td><td style="padding:8px;">${preferredTime || 'Flexible'}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;">Notes:</td><td style="padding:8px;">${message || 'None'}</td></tr>
-          </table>
-        </div>
-      `,
-    });
+    try {
+      const transporter = createTransporter();
+      await transporter.sendMail({
+        from: `"Ray Stephens Tax Website" <${process.env.EMAIL_USER}>`,
+        to: process.env.EMAIL_RECEIVER,
+        subject: `New Booking Request — ${name} (${service})`,
+        html: `
+          <div style="font-family:Arial,sans-serif;max-width:600px;">
+            <h2 style="color:#5C3D14;">New Booking Request</h2>
+            <table style="width:100%;border-collapse:collapse;">
+              <tr><td style="padding:8px;font-weight:bold;">Name:</td><td style="padding:8px;">${name}</td></tr>
+              <tr><td style="padding:8px;font-weight:bold;">Email:</td><td style="padding:8px;">${email}</td></tr>
+              <tr><td style="padding:8px;font-weight:bold;">Phone:</td><td style="padding:8px;">${phone}</td></tr>
+              <tr><td style="padding:8px;font-weight:bold;">Service:</td><td style="padding:8px;">${service}</td></tr>
+              <tr><td style="padding:8px;font-weight:bold;">Preferred Date:</td><td style="padding:8px;">${preferredDate || 'Flexible'}</td></tr>
+              <tr><td style="padding:8px;font-weight:bold;">Preferred Time:</td><td style="padding:8px;">${preferredTime || 'Flexible'}</td></tr>
+              <tr><td style="padding:8px;font-weight:bold;">Notes:</td><td style="padding:8px;">${message || 'None'}</td></tr>
+            </table>
+          </div>
+        `,
+      });
 
-    await transporter.sendMail({
-      from: `"Ray Stephens Tax Services" <${process.env.EMAIL_USER}>`,
-      to: email,
-      subject: 'Booking Request Received — Ray Stephens Tax Services',
-      html: `
-        <div style="font-family:Arial,sans-serif;max-width:600px;">
-          <h2 style="color:#5C3D14;">Booking Confirmed, ${name}!</h2>
-          <p>We've received your booking request for <strong>${service}</strong>.</p>
-          <p>We will confirm your appointment within 1 business day.</p>
-          ${calendarEvent?.meetLink ? `<p>A calendar invite has been sent to your email with a Google Meet link: <a href="${calendarEvent.meetLink}">${calendarEvent.meetLink}</a></p>` : ''}
-          <p>Questions? Call us: <strong>(416) 824-9772</strong></p>
-          <br/>
-          <p style="color:#6B7280;font-size:14px;">Ray Stephens Tax Services | raystephens.ca</p>
-        </div>
-      `,
-    });
+      await transporter.sendMail({
+        from: `"Ray Stephens Tax Services" <${process.env.EMAIL_USER}>`,
+        to: email,
+        subject: 'Booking Request Received — Ray Stephens Tax Services',
+        html: `
+          <div style="font-family:Arial,sans-serif;max-width:600px;">
+            <h2 style="color:#5C3D14;">Booking Confirmed, ${name}!</h2>
+            <p>We've received your booking request for <strong>${service}</strong>.</p>
+            <p>We will confirm your appointment within 1 business day.</p>
+            ${calendarEvent?.meetLink ? `<p>A calendar invite has been sent to your email with a Google Meet link: <a href="${calendarEvent.meetLink}">${calendarEvent.meetLink}</a></p>` : ''}
+            <p>Questions? Call us: <strong>(416) 824-9772</strong></p>
+            <br/>
+            <p style="color:#6B7280;font-size:14px;">Ray Stephens Tax Services | raystephens.ca</p>
+          </div>
+        `,
+      });
+    } catch (emailError) {
+      console.error('Booking email notification failed:', emailError.message);
+    }
 
     res.status(201).json({ success: true, message: 'Booking submitted successfully', id: booking._id });
   } catch (error) {
