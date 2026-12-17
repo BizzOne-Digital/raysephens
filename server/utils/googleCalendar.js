@@ -1,6 +1,7 @@
 import { google } from 'googleapis';
 
 const TIMEZONE = 'America/Toronto';
+const DURATION_MIN = 30;
 
 function getAuth() {
   const clientEmail = process.env.GOOGLE_CLIENT_EMAIL;
@@ -15,25 +16,32 @@ function getAuth() {
   });
 }
 
-// Combines "2026-07-15" + "10:00 AM" into a Date. Falls back to next business day 10 AM if time/date missing.
-function buildStartTime(preferredDate, preferredTime) {
-  const base = preferredDate ? new Date(`${preferredDate}T00:00:00`) : new Date(Date.now() + 24 * 60 * 60 * 1000);
-
-  let hours = 10;
-  let minutes = 0;
-  if (preferredTime) {
-    const match = preferredTime.match(/(\d+):(\d+)\s*(AM|PM)/i);
-    if (match) {
-      hours = parseInt(match[1], 10) % 12;
-      minutes = parseInt(match[2], 10);
-      if (match[3].toUpperCase() === 'PM') hours += 12;
-    }
-  }
-  base.setHours(hours, minutes, 0, 0);
-  return base;
+// Parses "10:00 AM" -> { h, m }. Defaults to 10:00.
+function parseTime(preferredTime) {
+  const match = preferredTime?.match(/(\d+):(\d+)\s*(AM|PM)/i);
+  if (!match) return { h: 10, m: 0 };
+  let h = parseInt(match[1], 10) % 12;
+  if (match[3].toUpperCase() === 'PM') h += 12;
+  return { h, m: parseInt(match[2], 10) };
 }
 
-// Creates a 30-minute consultation event on the business calendar and invites the customer.
+const pad = n => String(n).padStart(2, '0');
+
+// Returns wall-clock strings (no UTC offset) so Google applies TIMEZONE itself,
+// regardless of the server's own timezone (Vercel runs in UTC).
+export function buildTimes(preferredDate, preferredTime) {
+  const date = preferredDate || new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const { h, m } = parseTime(preferredTime);
+  const total = h * 60 + m + DURATION_MIN;
+  return {
+    start: `${date}T${pad(h)}:${pad(m)}:00`,
+    end: `${date}T${pad(Math.floor(total / 60) % 24)}:${pad(total % 60)}:00`,
+  };
+}
+
+// Creates a 30-minute consultation event on the business calendar.
+// A service account cannot invite attendees or create Meet links without domain-wide
+// delegation, so the client is notified by email (routes/booking.js) instead.
 // Returns { eventId, meetLink, htmlLink } or null if Google Calendar isn't configured.
 export async function createBookingEvent(booking) {
   const auth = getAuth();
@@ -44,26 +52,18 @@ export async function createBookingEvent(booking) {
   }
 
   const calendar = google.calendar({ version: 'v3', auth });
-
-  const start = buildStartTime(booking.preferredDate, booking.preferredTime);
-  const end = new Date(start.getTime() + 30 * 60 * 1000);
+  const { start, end } = buildTimes(booking.preferredDate, booking.preferredTime);
 
   const event = {
     summary: `Consultation — ${booking.name} (${booking.service})`,
     description: [
       `Service: ${booking.service}`,
+      `Client: ${booking.name} <${booking.email}>`,
       `Phone: ${booking.phone}`,
       `Notes: ${booking.message || 'None'}`,
     ].join('\n'),
-    start: { dateTime: start.toISOString(), timeZone: TIMEZONE },
-    end: { dateTime: end.toISOString(), timeZone: TIMEZONE },
-    attendees: [{ email: booking.email, displayName: booking.name }],
-    conferenceData: {
-      createRequest: {
-        requestId: `booking-${booking._id}`,
-        conferenceSolutionKey: { type: 'hangoutsMeet' },
-      },
-    },
+    start: { dateTime: start, timeZone: TIMEZONE },
+    end: { dateTime: end, timeZone: TIMEZONE },
     reminders: {
       useDefault: false,
       overrides: [
@@ -73,16 +73,11 @@ export async function createBookingEvent(booking) {
     },
   };
 
-  const response = await calendar.events.insert({
-    calendarId,
-    resource: event,
-    conferenceDataVersion: 1,
-    sendUpdates: 'all',
-  });
+  const response = await calendar.events.insert({ calendarId, resource: event });
 
   return {
     eventId: response.data.id,
-    meetLink: response.data.hangoutLink || null,
+    meetLink: null,
     htmlLink: response.data.htmlLink || null,
   };
 }

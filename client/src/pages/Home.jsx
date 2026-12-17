@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import api from '../utils/api';
 import {
   ArrowRightIcon, CheckIcon, ShieldIcon, PhoneIcon, CalendarIcon,
-  TaxIcon, BookkeepingIcon, PayrollIcon, StarIcon, EmailIcon, ChevronDownIcon
+  TaxIcon, StarIcon, EmailIcon, ChevronDownIcon
 } from '../components/ui/Icons';
 
 const stats = [
