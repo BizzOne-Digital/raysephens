@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import api from "../../utils/api";
 
-const allTimes = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"];
+// "5:30 PM" -> minutes, for sorting
+const toMin = t => { const [, h, m, ap] = t.match(/(\d+):(\d+)\s*(AM|PM)/i) || [0, 0, 0, "AM"]; return (+h % 12 + (ap.toUpperCase() === "PM" ? 12 : 0)) * 60 + +m; };
 
 export default function AdminSlots() {
   const [slots, setSlots] = useState([]);
@@ -10,9 +11,29 @@ export default function AdminSlots() {
   const [selectedTimes, setSelectedTimes] = useState([]);
   const [saving, setSaving] = useState(false);
 
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const minDate = tomorrow.toISOString().split("T")[0];
+  const [allTimes, setAllTimes] = useState([]);
+  const [bookWindow, setBookWindow] = useState({ earliest: "", latest: "" });
+  const [generating, setGenerating] = useState(false);
+  const minDate = bookWindow.earliest;
+
+  useEffect(() => {
+    api.get("/slots/rules", { params: date ? { date } : {} })
+      .then(r => { setBookWindow(r.data.window); setAllTimes(r.data.times || []); setSelectedTimes([]); })
+      .catch(() => {});
+  }, [date]);
+
+  const handleGenerate = async () => {
+    setGenerating(true);
+    try {
+      const r = await api.post("/slots/generate");
+      alert(`${r.data.created} new slot(s) opened for the next 30 days.`);
+      loadSlots();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to generate slots");
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   const loadSlots = () => {
     setLoading(true);
@@ -57,7 +78,13 @@ export default function AdminSlots() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-bold text-gray-900">Available Seats (Consultation Slots)</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-bold text-gray-900">Available Seats (Consultation Slots)</h2>
+        <button onClick={handleGenerate} disabled={generating} className="bg-amber-800 hover:bg-amber-900 disabled:opacity-50 text-white font-semibold px-4 py-2 rounded-lg text-sm">
+          {generating ? "Generating..." : "Generate next 30 days"}
+        </button>
+      </div>
+      <p className="text-gray-500 text-xs">Hours (Toronto): Tue–Thu 5:30–9:30 PM · Sat 11 AM–4 PM · Sun 12–5 PM · Mon & Fri closed. 30-min appointments, 15-min buffer, booking 1 business day to 30 days ahead.</p>
       <p className="text-gray-500 text-sm -mt-4">Add the dates and times you're available for consultations. Customers will only be able to book from these open slots on the Booking page.</p>
 
       {/* Add slots form */}
@@ -69,7 +96,7 @@ export default function AdminSlots() {
             type="date"
             value={date}
             onChange={e => setDate(e.target.value)}
-            min={minDate}
+            min={minDate} max={bookWindow.latest}
             required
             className="w-full sm:w-64 border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
           />
@@ -77,6 +104,7 @@ export default function AdminSlots() {
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">Available Times</label>
           <div className="flex flex-wrap gap-2">
+            {date && allTimes.length === 0 && <p className="text-sm text-gray-400">Closed on this day (Mon/Fri).</p>}
             {allTimes.map(time => (
               <button
                 type="button"
@@ -114,7 +142,7 @@ export default function AdminSlots() {
                   {new Date(`${d}T00:00:00`).toLocaleDateString("en-CA", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {grouped[d].sort((a, b) => allTimes.indexOf(a.time) - allTimes.indexOf(b.time)).map(slot => (
+                  {grouped[d].sort((a, b) => toMin(a.time) - toMin(b.time)).map(slot => (
                     <div
                       key={slot._id}
                       className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm border ${

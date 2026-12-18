@@ -4,6 +4,7 @@ import Booking from '../models/Booking.js';
 import Slot from '../models/Slot.js';
 import { protect } from '../middleware/auth.js';
 import { createBookingEvent } from '../utils/googleCalendar.js';
+import { isValidSlot, isWithinWindow } from '../utils/bookingRules.js';
 
 const router = express.Router();
 
@@ -23,9 +24,16 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Name, email, phone, and service are required' });
     }
 
-    if (preferredDate && preferredTime) {
+    if (!preferredDate || !preferredTime) {
+      return res.status(400).json({ success: false, message: 'Please choose a date and time' });
+    }
+    if (!isValidSlot(preferredDate, preferredTime) || !isWithinWindow(preferredDate)) {
+      return res.status(400).json({ success: false, message: 'This time is not available. Please choose another.' });
+    }
+
+    {
       const slot = await Slot.findOne({ date: preferredDate, time: preferredTime });
-      if (slot && slot.isBooked) {
+      if (!slot || slot.isBooked) {
         return res.status(409).json({ success: false, message: 'This time slot has just been booked. Please choose another.' });
       }
     }

@@ -1,14 +1,16 @@
 import express from 'express';
 import Slot from '../models/Slot.js';
 import { protect } from '../middleware/auth.js';
+import { allowedTimes, bookingWindow, isValidSlot, windowDates } from '../utils/bookingRules.js';
 
 const router = express.Router();
 
 // GET /api/slots — public, available (not booked) future slots grouped by date
 router.get('/', async (req, res) => {
   try {
-    const today = new Date().toISOString().split('T')[0];
-    const slots = await Slot.find({ date: { $gte: today }, isBooked: false }).sort({ date: 1, time: 1 });
+    const { earliest, latest } = bookingWindow();
+    const slots = (await Slot.find({ date: { $gte: earliest, $lte: latest }, isBooked: false }).sort({ date: 1, time: 1 }))
+      .filter(s => isValidSlot(s.date, s.time));
     res.json({ success: true, slots });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -31,6 +33,11 @@ router.post('/', protect, async (req, res) => {
     const { date, times } = req.body;
     if (!date || !Array.isArray(times) || times.length === 0) {
       return res.status(400).json({ success: false, message: 'Date and at least one time are required' });
+    }
+
+    const invalid = times.filter(t => !isValidSlot(date, t));
+    if (invalid.length) {
+      return res.status(400).json({ success: false, message: `Outside booking hours: ${invalid.join(', ')}` });
     }
 
     const created = [];
